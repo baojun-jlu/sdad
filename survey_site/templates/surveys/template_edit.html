@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>编辑问卷模板：{{ template.title }}</h2>
+<p><a href='{% url 'surveys:home' %}'>返回首页</a></p>
+<form action='{% url 'surveys:template_add_question' template.id %}' method='post'>
+  {% csrf_token %}
+  <select name='question_id'>
+    {% for q in questions %}
+      <option value='{{ q.id }}'>[{{ q.get_question_type_display }}] ({{ q.category }}) {{ q.text|truncatechars:100 }}</option>
+    {% endfor %}
+  </select>
+  <button type='submit'>添加题目</button>
+</form>
+<form action='{% url 'surveys:template_issue' template.id %}' method='post' style='margin-top:1rem'>
+  {% csrf_token %}<button type='submit'>发放问卷（生成链接）</button>
+</form>
+<ol>
+  {% for tq in tqs %}
+    <li>
+      {{ tq.question.text|truncatechars:120 }}
+      <a href='{% url 'surveys:template_swap_question' template.id tq.id %}'>换题</a>
+      <form action='{% url 'surveys:template_remove_question' template.id tq.id %}' method='post' style='display:inline'>
+        {% csrf_token %}
+        <button type='submit'>移除</button>
+      </form>
+    </li>
+  {% empty %}
+    <li>暂无已选题</li>
+  {% endfor %}
+</ol>
+{% endblock %}
+

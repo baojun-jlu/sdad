@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>问卷已提交</h2>
+<p>感谢作答：{{ survey.title }}</p>
+<p><a href='{% url 'surveys:home' %}'>返回首页</a></p>
+{% endblock %}
+

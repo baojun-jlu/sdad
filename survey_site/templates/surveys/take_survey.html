@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>填写问卷：{{ survey.title }}</h2>
+<form method='post' enctype='multipart/form-data'>
+  {% csrf_token %}
+  <ol>
+  {% for tq in tqs %}
+    {% with q=tq.question %}
+      <li>
+        <p>{{ q.text }}</p>
+        {% if q.is_objective %}
+          <input type='range' min='0' max='9' value='0' name='q_{{ q.id }}' oninput='this.nextElementSibling.value = this.value'>
+          <output>0</output>
+        {% else %}
+          <textarea name='q_{{ q.id }}' rows='3' placeholder='请输入您的想法'></textarea>
+          <div><label>上传图片（可选） <input type='file' accept='image/*' name='q_{{ q.id }}_img'></label></div>
+        {% endif %}
+      </li>
+    {% endwith %}
+  {% endfor %}
+  </ol>
+  <button type='submit' name='save'>保存</button>
+  <button type='submit' name='submit' value='1'>提交</button>
+</form>
+{% endblock %}
+
