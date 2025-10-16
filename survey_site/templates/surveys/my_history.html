@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>我的历史作答</h2>
+<ul>
+{% for r in responses %}
+  <li>
+    {{ r.survey.title }} - {% if r.submitted_at %}提交于 {{ r.submitted_at }}{% else %}未提交{% endif %}
+  </li>
+{% empty %}
+  <li>暂无历史记录</li>
+{% endfor %}
+</ul>
+{% endblock %}
+

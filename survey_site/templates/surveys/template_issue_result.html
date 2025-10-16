@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>问卷已发放</h2>
+<p>分享此链接给被调查者：</p>
+<p><code>{{ request.scheme }}://{{ request.get_host }}{% url 'surveys:take_survey' instance.token %}</code></p>
+<p><a href="{% url 'surveys:take_survey' instance.token %}">立即打开</a></p>
+{% endblock %}

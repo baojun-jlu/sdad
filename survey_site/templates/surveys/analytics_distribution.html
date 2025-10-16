@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>问题分数分布</h2>
+<p>{{ question.text }}</p>
+<p>平均分：{{ avg|default:'—' }}</p>
+<table>
+  <thead><tr><th>分数</th><th>数量</th></tr></thead>
+  <tbody>
+    {% for score, cnt in buckets.items %}
+      <tr><td>{{ score }}</td><td>{{ cnt }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+

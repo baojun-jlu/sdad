@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>问卷系统</h1>
+<p>欢迎使用问卷生成与作答系统。</p>
+<p><a href='{% url 'surveys:question_bank' %}'>题库管理</a> | <a href='{% url 'surveys:template_builder' %}'>创建问卷模板</a></p>
+<ul>
+{% for c in categories %}
+  <li>{{ c.name }} （{{ c.num_questions }} 题）</li>
+{% empty %}
+  <li>暂无分类</li>
+{% endfor %}
+</ul>
+{% endblock %}
+

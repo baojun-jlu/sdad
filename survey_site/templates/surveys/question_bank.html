@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>题库管理</h2>
+<p><a href='{% url 'surveys:home' %}'>返回首页</a></p>
+<table>
+  <thead>
+    <tr><th>题目</th><th>类型</th><th>分类</th><th>难度</th></tr>
+  </thead>
+  <tbody>
+  {% for q in questions %}
+    <tr>
+      <td>{{ q.text|truncatechars:80 }}</td>
+      <td>{{ q.get_question_type_display }}</td>
+      <td>{{ q.category }}</td>
+      <td>{{ q.difficulty }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan=4>暂无题目</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+

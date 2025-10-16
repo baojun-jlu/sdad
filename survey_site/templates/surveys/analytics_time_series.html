@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>关键问题分值曲线</h2>
+<p>使用方式：访问本页时带参数 ?q=1,2,3</p>
+{% for qid, points in series.items %}
+  <h3>{{ questions[qid].text|default:'问题 ' }} (#{{ qid }})</h3>
+  <table>
+    <thead><tr><th>日期</th><th>平均分</th></tr></thead>
+    <tbody>
+      {% for p in points %}
+        <tr><td>{{ p.day }}</td><td>{{ p.avg }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% empty %}
+  <p>暂无数据</p>
+{% endfor %}
+{% endblock %}
+
